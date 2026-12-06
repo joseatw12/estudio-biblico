@@ -233,8 +233,8 @@
           <div class="now" id="now">Toque una canción de la lista para escogerla.</div>
         </div>
         <div class="controls">
-          <button class="ctl play" id="play">Reproducir</button>
-          <button class="ctl stop" id="pause">Detener</button>
+          <button class="ctl play" id="play">Play</button>
+          <button class="ctl stop" id="pause">Stop</button>
         </div>
         <div class="volrow">
           <button class="ctl vol" id="volDown">− Bajar volumen</button>
@@ -583,6 +583,8 @@ function playlistIdsFrom(list, index) {
     setTimeout(() => finish([]), 12000);
   });
 }
+// Backup copy of the songs (Dec 6, 2026), used only when YouTube won't show the playlist.
+const BACKUP_SONGS = [{"id": "es34Nr2JovU", "title": "Lo Harás Otra Vez (Do It Again) | Spanish | Video Oficial Con Letras | Elevation Worship", "author": "Elevation Worship"}, {"id": "8yQkqE0Q72o", "title": "Ver La Victoria (See A Victory) | Spanish | Video Oficial Con Letras | Elevation Worship", "author": "Elevation Worship"}, {"id": "4dB5PIdHoVY", "title": "Marcos Witt - Tu Fidelidad (Videolyric)", "author": "Marcos Witt Oficial"}, {"id": "PdakX1mFKwU", "title": "Hay Una Nube (There Is A Cloud) | Spanish | Video Oficial Con Letras | Elevation Worship", "author": "Elevation Worship"}, {"id": "CSd-I2LUGv0", "title": "Marcos Witt - Renuévame (Vídeo Lyric)", "author": "Marcos Witt Oficial"}, {"id": "ZZkSo5claV0", "title": "Jesús Adrián Romero - Sumérgeme (Letra)", "author": "Vastago Play"}, {"id": "xLG8rF-Gxbc", "title": "No Has Perdido (Never Lost)| Spanish | Video Oficial Con Letras | Elevation Worship", "author": "Elevation Worship"}, {"id": "n0MwMthUjCI", "title": "Ven Ante Su Trono (O Come To The Altar) | Spanish | Video Oficial Con Letras | Elevation Worship", "author": "Elevation Worship"}, {"id": "LveZsAhVbws", "title": "BLANCA - La Bondad de Dios: Video de Letras Oficial", "author": "Essential Worship"}, {"id": "U3mE5Px_zac", "title": "Por Siempre Cantaré (Lyric Video) | Hillsong en Español", "author": "Hillsong en Español"}, {"id": "tMDJvi5iEzc", "title": "C0070 LA NIÑA DE TUS OJOS - Daniel Calveti (Letra)", "author": "Cantale"}, {"id": "7bB-JgRyu1o", "title": "Te doy gloria - Marcos Barrientos letra", "author": "Eladio Aguilera"}, {"id": "-lCOwJMfwQc", "title": "Hermoso nombre - Hillsong Español (Letra)", "author": "Alabemos 360"}, {"id": "Gc6Wm4OE_ag", "title": "Océanos (Oceans)- Hillsong United LETRA ESPAÑOL", "author": "MCCL Musica Cristiana Con Letra"}, {"id": "lOx3YUTuCcs", "title": "Jesús Adrián Romero - Mi Universo (Lyric Video)", "author": "Vástago Music"}, {"id": "BNxEtEGvgok", "title": "Vasijas Rotas (Sublime Gracia) Video con letra - Hillsong Worship", "author": "Hillsong Worship"}, {"id": "ojA2zxMv19A", "title": "Eres Todopoderoso - Danilo Montero - Letra HD", "author": "Alabanza al Rey"}, {"id": "xe4KumGJJso", "title": "C0150 DIGNO - Marcos Brunet Ft. Yvonne Muñoz (Letras)", "author": "Cantale"}, {"id": "pE1F906edj0", "title": "Cuán Grande Es Él - Marcos Witt, Marco Barrientos y Marcos Vidal (Video Letra)", "author": "Marco Barrientos"}, {"id": "GelTsWsfI8Y", "title": "Hillsong en Español - Mi Roca - Letras", "author": "Worship Letras"}, {"id": "vXivo0rHM70", "title": "Danzare, Cantaré - Marcos Witt (Letra)", "author": "CrisMed"}, {"id": "dQTScI1G8QY", "title": "C0125 CANTARÉ DE TU AMOR - Danilo Montero (Letra)", "author": "Cantale"}, {"id": "yhSQZHZZy08", "title": "C0073 CUAN GRANDE ES DIOS - En Espíritu y En Verdad (Letra)", "author": "Cantale"}, {"id": "fsbvIxEbBDU", "title": "Quieto Estaré - Su Presencia (Still - Hillsong Worship) (Letra)", "author": "Nueva Vida Maranatha"}, {"id": "5wDDP_ZVj1U", "title": "Jesucristo Basta - Un Corazón ft. Living (Versión Acústica) | Video Con Letra", "author": "Awesome Lyrics"}, {"id": "Dj8gGf7-FVI", "title": "WAY MAKER - Aqui Estas (Letras)", "author": "Musica Cristiana Gospel"}, {"id": "pmtzdqQPh4o", "title": "Hosanna - Lyric Video | Hillsong en Español", "author": "Hillsong en Español"}, {"id": "H1srOdP4jhY", "title": "El Eco De Su Voz - Hillsong (Letra)", "author": "JAY SEE"}, {"id": "UZrCXk5AHRI", "title": "No hay otro nombre -  Hillsong Letra", "author": "Eladio Aguilera"}, {"id": "7TTwqEaUm5Y", "title": "DESCIENDE CON LETRA - Christine D' Clario", "author": "Sally Muñoz"}, {"id": "Ym-kGgnWPpo", "title": "Revelaciones de Tu Amor (Letra) - All The Way Worship", "author": "All The Way Worship"}, {"id": "ctLjxL4xHIk", "title": "Nos Levantaremos (Rise Up) |  Live music video by All The Way Worship", "author": "All The Way Worship"}, {"id": "ZvGsgUn_Y5A", "title": "Llueve sobre mí / Espiritu Santo (Rain Down) |  Live music video by All The Way Worship", "author": "All The Way Worship"}, {"id": "GsqPMmCvGtE", "title": "SANTO (Holy) All The Way Worship Live in Miami", "author": "All The Way Worship"}, {"id": "VhTXE4MBVX4", "title": "Inmerecido Amor (undeserving) All The Way Worship Live in Miami", "author": "All The Way Worship"}, {"id": "Tuk01Yc7CDg", "title": "Así Vendrás / Maranatha (As You Are) All The Way Worship Live in Miami", "author": "All The Way Worship"}, {"id": "5XHG_BHQwUg", "title": "Vengo a ti (Reaching out) | All The Way Worship Live in Miami", "author": "All The Way Worship"}, {"id": "LawKi0xF5RY", "title": "Nuevo Corazón (New Heart) | All The Way Worship Live in Miami", "author": "All The Way Worship"}];
 let libLoading = false;
 async function loadLibrary() {
   if (libLoading) return;
@@ -594,7 +596,9 @@ async function loadLibraryNow() {
   const msg = (t) => { $("#libmsg").textContent = t; $("#setmsg").textContent = t; };
   if (!list && !S.extra.length) { msg(""); renderSongs(); return; }
   msg("Cargando canciones…");
-  const ids = list ? await playlistIds(list) : [];
+  let ids = list ? await playlistIds(list) : [];
+  const usedBackup = list && !ids.length && BACKUP_SONGS.length && list === listId(DEFAULTS.playlist);
+  if (usedBackup) { ids = BACKUP_SONGS.map((s) => s.id); BACKUP_SONGS.forEach((s) => { if (!S.library.some((x) => x.id === s.id)) S.library.push(s); }); }
   const all = [...new Set([...ids, ...S.extra])];
   const known = new Map(S.library.map((s) => [s.id, s]));
   const out = [];
@@ -604,6 +608,7 @@ async function loadLibraryNow() {
   }
   S.library = out;
   save(); renderSongs(); renderNow();
+  if (usedBackup) { msg(`${out.length} canciones (copia guardada).`); return; }
   msg(list && !ids.length ? "No se pudo leer la lista. Revise que sea pública o no listada; algunas canciones no se pueden reproducir fuera de YouTube." : `${out.length} canciones.`);
 }
 
