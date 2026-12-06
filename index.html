@@ -51,49 +51,43 @@
   #s-oracion .verse { margin-top: 18px; font-size: 22px; color: var(--muted); font-style: italic; max-width: 900px; }
 
   /* music */
-  #s-musica { gap: 14px; }
-  .music-grid { display: grid; grid-template-columns: minmax(320px, 1fr) 1.35fr; gap: 18px; min-height: 0; flex: 1; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; min-height: 0; }
-  .panel h2 { margin: 2px 4px 10px; font-size: 22px; }
   .search { width: 100%; font-size: 20px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); margin-bottom: 10px; }
-  .songs { overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .song { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; border: 1.5px solid transparent; background: #faf8f4; text-align: left; width: 100%; }
-  .song:hover { border-color: var(--line); }
-  .song img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; background: #ddd; }
-  .song .t { font-size: 18px; font-weight: 600; line-height: 1.2; }
-  .song .a { font-size: 14px; color: var(--muted); }
-  .song .tag { margin-left: auto; flex: none; font-size: 15px; font-weight: 700; color: var(--accent2); }
-  .song.picked { border-color: var(--accent2); background: #eaf6f4; }
-  .song.off { opacity: .45; cursor: not-allowed; }
-  .song.off .tag { color: var(--muted); }
   .empty { color: var(--muted); font-size: 18px; padding: 18px 8px; text-align: center; }
-  .player-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; }
-  .player-wrap > div, .player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .ctl.full { width: 100%; margin-top: 12px; background: var(--gold); color: var(--accent); font-size: 26px; padding: 18px 14px; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
-  .player-wrap.bigvid { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; border-radius: 0; }
-  .videxit { display: none; position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 2; font-size: 18px; font-weight: 800; padding: 12px 18px; border: 0; border-radius: 12px; background: rgba(0,0,0,.55); color: #fff; opacity: .5; transition: opacity .2s; }
-  .videxit:hover, .videxit:focus { opacity: 1; }
-  .player-wrap.bigvid .videxit { display: block; }
-  .nowbox { margin: 14px 4px 6px; }
-  .status { display: inline-block; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: #e9e4da; color: var(--muted); }
-  .status.playing { background: var(--accent2); color: #fff; }
-  .status.stopped { background: #f3d9d4; color: #9b2c1e; }
-  .now { font-size: 26px; font-weight: 800; line-height: 1.2; margin-top: 8px; min-height: 32px; }
-  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-  .ctl { font-size: 26px; font-weight: 800; padding: 20px 14px; border-radius: 16px; border: 0; cursor: pointer; }
-  .ctl:disabled { opacity: .4; cursor: not-allowed; }
-  .ctl.play { background: var(--accent2); color: #fff; }
-  .ctl.stop { background: #c0392b; color: #fff; }
-  .volrow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 12px; }
-  .ctl.vol { font-size: 21px; padding: 16px 10px; background: #e9e4da; color: var(--ink); }
-  .volnum { font-size: 28px; font-weight: 900; min-width: 84px; text-align: center; color: var(--accent); }
-  .iosvol { display: none; margin-top: 12px; font-size: 16px; color: var(--muted); text-align: center; }
-  .ios .volrow { display: none; }
-  .ios .iosvol { display: block; }
   .big { font-size: 22px; font-weight: 700; padding: 14px 22px; border-radius: 14px; border: 0; background: var(--accent2); color: #fff; }
   .big.alt { background: #e9e4da; color: var(--ink); }
   .banner { display: none; margin-top: 10px; padding: 12px 16px; border-radius: 12px; background: #fff6dc; border: 1.5px solid var(--gold); font-size: 20px; }
   .banner.on { display: block; }
+
+  /* ---------- Alabanza: song cards + big player ---------- */
+  #s-musica { gap: 14px; }
+  .mtop { display: flex; align-items: center; gap: 16px; }
+  .mtop h2 { margin: 0; font-size: 32px; font-weight: 900; color: var(--accent); }
+  .search { flex: 1; width: 100%; font-size: 22px; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--line); background: #fff; margin: 0; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; padding-bottom: 8px; }
+  .scard { display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 2px 0 var(--line); border: 0; padding: 0; color: var(--ink); }
+  .scard:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .scard .pic { position: relative; aspect-ratio: 16/9; background: #222 center/cover no-repeat; }
+  .scard .go { position: absolute; right: 10px; bottom: 10px; background: var(--accent2); color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 16px; }
+  .scard .t { padding: 12px 14px 2px; font-size: 21px; font-weight: 800; line-height: 1.2; }
+  .scard .a { padding: 0 14px 14px; color: var(--muted); font-size: 15px; }
+  .scard.off { opacity: .45; cursor: not-allowed; }
+  .scard.off .go { background: var(--muted); }
+  .stage { position: fixed; inset: 0; z-index: 1000; background: #000; opacity: 0; pointer-events: none; visibility: hidden; }
+  .stage.on { opacity: 1; pointer-events: auto; visibility: visible; }
+  .stage-video, .stage-video > div, .stage-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .stage-tip { position: absolute; top: max(72px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 3; color: #fff; background: rgba(0,0,0,.55); padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 16px; transition: opacity .6s; white-space: nowrap; }
+  .stage-tip.hide { opacity: 0; }
+  .bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(26px, env(safe-area-inset-bottom)); z-index: 3; display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.96); padding: 14px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: opacity .5s; }
+  .bar.idle { opacity: .3; }
+  .bar:hover { opacity: 1; }
+  .ctl { font-size: 26px; font-weight: 800; padding: 16px 30px; border-radius: 16px; border: 0; cursor: pointer; white-space: nowrap; }
+  .ctl.play { background: var(--accent2); color: #fff; }
+  .ctl.stop { background: #c0392b; color: #fff; }
+  .ctl.other { background: var(--gold); color: var(--accent); }
+  .vol { display: inline-flex; align-items: center; gap: 10px; }
+  .vol button { width: 54px; height: 54px; border-radius: 50%; border: 0; background: #e9e4da; font-size: 30px; font-weight: 900; color: var(--ink); cursor: pointer; }
+  .vol span { min-width: 66px; text-align: center; font-size: 24px; font-weight: 900; color: var(--accent); }
+  .ios .vol { display: none; }
 
   /* announcements */
   #s-anuncios h2, #s-palabra h2 { font-size: 34px; margin: 0 0 16px; font-family: inherit; font-weight: 900; color: var(--accent); }
@@ -150,32 +144,24 @@
     #s-oracion .group { font-size: 20px; }
     #s-oracion .pray { margin-top: 26px; font-size: 32px; }
 
-    .music-grid { display: flex; flex-direction: column; gap: 12px; flex: none; }
-    .music-grid .panel:last-child { order: -1; }
-    .panel { padding: 10px; }
-    .panel h2 { font-size: 19px; margin: 2px 2px 8px; }
     .search { font-size: 17px; padding: 10px 12px; }
-    .songs { flex: none; overflow: visible; }
-    .song { gap: 10px; padding: 6px; }
-    .song img { width: 72px; height: 41px; }
-    .song .t { font-size: 15px; }
-    .song .a { font-size: 12px; }
-    .song .tag { font-size: 16px; min-width: 34px; text-align: center; padding: 6px 8px; border-radius: 10px; background: #eaf6f4; }
-    .song.picked .tag { background: var(--accent2); color: #fff; font-size: 13px; }
-    .song .tag .w { display: none; }
-    .song .t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .nowbox { margin: 10px 2px 4px; }
-    .status { font-size: 12px; }
-    .now { font-size: 19px; }
-    .controls { gap: 8px; margin-top: 10px; }
-    .ctl { font-size: 21px; padding: 16px 8px; }
-    .volrow { gap: 8px; }
-    .ctl.vol { font-size: 15px; padding: 14px 6px; }
-    .ctl.full { font-size: 19px; padding: 15px 10px; }
-    .volnum { font-size: 20px; min-width: 56px; }
     .big { font-size: 17px; padding: 12px 10px; }
     .banner { font-size: 16px; }
 
+    .mtop { gap: 10px; }
+    .mtop h2 { font-size: 22px; }
+    .search { font-size: 17px; padding: 10px 12px; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .scard .t { font-size: 15px; padding: 8px 10px 2px; }
+    .scard .a { font-size: 12px; padding: 0 10px 10px; }
+    .scard .go { font-size: 12px; padding: 4px 10px; right: 6px; bottom: 6px; }
+    .stage-tip { display: none; }
+    .stage-video { bottom: calc(96px + env(safe-area-inset-bottom)); height: auto; }
+    .bar.idle { opacity: 1; }
+    .bar { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; width: calc(100% - 24px); }
+    .ctl { font-size: 18px; padding: 12px 16px; flex: 1; }
+    .vol button { width: 44px; height: 44px; font-size: 24px; }
+    .vol span { font-size: 18px; min-width: 50px; }
     #s-anuncios h2 { font-size: 26px; margin-bottom: 12px; }
     .cards { grid-template-columns: 1fr; gap: 10px; }
     .card { font-size: 20px; padding: 16px; }
@@ -218,33 +204,10 @@
   </section>
 
   <section class="screen" id="s-musica">
-    <div class="music-grid">
-      <div class="panel">
-        <h2>Alabanzas</h2>
-        <input class="search" id="q" placeholder="Buscar canción…" autocomplete="off">
-        <div class="songs" id="songs"></div>
-        <div class="msg" id="libmsg"></div>
-      </div>
-      <div class="panel">
-        <div class="player-wrap" id="vidWrap"><div id="yt"></div><button class="videxit" id="vidExit">Salir de pantalla completa</button></div>
-        <button class="ctl full" id="vidFull">Ver video en pantalla completa</button>
-        <div class="nowbox">
-          <div class="nowlabel"><span id="status" class="status">Sin canción</span></div>
-          <div class="now" id="now">Toque una canción de la lista para escogerla.</div>
-        </div>
-        <div class="controls">
-          <button class="ctl play" id="play">Play</button>
-          <button class="ctl stop" id="pause">Stop</button>
-        </div>
-        <div class="volrow">
-          <button class="ctl vol" id="volDown">− Bajar volumen</button>
-          <div class="volnum" id="volNum">70%</div>
-          <button class="ctl vol" id="volUp">+ Subir volumen</button>
-        </div>
-        <div class="iosvol">Para el volumen, use los botones del costado del iPhone.</div>
-        <div class="banner" id="done">La canción terminó. Escoja otra o presione <b>Siguiente</b>.</div>
-      </div>
-    </div>
+    <div class="mtop"><h2>Alabanzas</h2><input class="search" id="q" placeholder="Buscar canción…" autocomplete="off"></div>
+    <div class="banner" id="done"></div>
+    <div class="cards-grid" id="songs"></div>
+    <div class="msg" id="libmsg"></div>
   </section>
 
   <section class="screen" id="s-anuncios">
@@ -277,6 +240,18 @@
   <div class="hint" id="hint">Use el botón <b>Siguiente</b> o la flecha derecha del teclado</div>
   <button id="next">Siguiente</button>
 </footer>
+
+<!-- Big player: the song fills the whole screen so everyone on Zoom can read the lyrics -->
+<div class="stage" id="stage">
+  <div class="stage-video"><div id="yt"></div></div>
+  <div class="stage-tip" id="stageTip">Las letras se ven en grande para todos en Zoom</div>
+  <div class="bar" id="bar">
+    <button class="ctl play" id="play">Play</button>
+    <button class="ctl stop" id="pause">Stop</button>
+    <div class="vol"><button id="volDown" aria-label="Bajar volumen">−</button><span id="volNum">70%</span><button id="volUp" aria-label="Subir volumen">+</button></div>
+    <button class="ctl other" id="other">Otra canción</button>
+  </div>
+</div>
 
 <dialog id="settings">
   <form class="set" method="dialog" id="setForm">
@@ -356,7 +331,7 @@ function go(i) {
   document.querySelectorAll("section.screen").forEach((s) => s.classList.remove("on"));
   const step = v[cur];
   $("#s-" + step.id).classList.add("on");
-  if (step.id !== "musica") { pauseMusic(); if ($("#vidWrap").classList.contains("bigvid")) exitBigVideo(); }
+  if (step.id !== "musica") { if (songOpen()) closeSong(); else pauseMusic(); }
   else if (S.playlist && !S.library.length && window.YT && YT.Player) loadLibrary(); // try again if the list wasn't readable before
   if (step.id === "eventos") loadEvents();
   if (step.id === "palabra" && S.passage && !$("#bFrame").src) showPassage();
@@ -445,49 +420,80 @@ async function titleFor(id) {
   } catch { return { id, title: "Canción", author: "" }; }
 }
 
+// Short song names: "Marcos Witt - Tu Fidelidad (Videolyric)" -> "Tu Fidelidad"
+const ARTISTS = ["marcos witt", "marco barrientos", "marcos barrientos", "daniel calveti", "danilo montero", "hillsong", "elevation worship", "jesús adrián romero", "christine d", "all the way worship", "su presencia", "en espíritu y en verdad", "un corazón", "marcos brunet", "generación 12", "blanca", "miel san marcos", "lilly goodman", "marcela gándara", "marcela gandara", "redimi2", "tomatulugar", "upperroom", "renan carias", "juan carlos alvarado"];
+function songName(t) {
+  let s = t.replace(/\(.*?\)|\[.*?\]/g, "").split("|")[0];
+  s = s.replace(/:?\s*(video de letras( oficial)?|video oficial|videolyric|lyric video|con letras?|letras?|oficial|en vivo|audio)(?![a-záéíóúñ])/gi, "");
+  s = s.replace(/all the way worship live in miami|hillsong (united|worship|en español|español)|español/gi, "");
+  const parts = s.split(/\s-\s|\)-\s/).map((x) => x.trim().replace(/[-–]\s*$/, "").trim()).filter(Boolean);
+  const singer = (p) => ARTISTS.some((a) => p.toLowerCase().startsWith(a)) || /\bft\.|feat\./i.test(p);
+  const song = parts.length > 1 ? (parts.find((p) => !singer(p)) || parts[1]) : parts[0];
+  let name = (song || t).replace(/^C\d{3,4}\s+/, "").replace(/\s+video$/i, "").replace(/\s{2,}/g, " ").trim();
+  if (name && name === name.toUpperCase()) name = name.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+  return name || t;
+}
+function songArtist(s) {
+  // Prefer a known singer named in the title; otherwise the channel name
+  const parts = s.title.replace(/\(.*?\)|\[.*?\]/g, "").split(/\s[-|]\s|\|/).map((x) => x.replace(/^C\d{3,4}\s+/, "").trim());
+  const hit = parts.find((p) => ARTISTS.some((a) => p.toLowerCase().startsWith(a)));
+  const name = hit ? hit.replace(/\s+(letras?( español)?|letra hd|video letra)$/i, "").replace(/\s+live in miami$/i, "").trim() : s.author || "";
+  return name === name.toUpperCase() ? name.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : name;
+}
+
+// Songs whose owners block playing outside YouTube (checked 6 Dec 2026). New ones get marked the first time they fail.
+const KNOWN_BLOCKED = ["es34Nr2JovU", "8yQkqE0Q72o", "PdakX1mFKwU", "xLG8rF-Gxbc", "n0MwMthUjCI", "LveZsAhVbws", "xe4KumGJJso", "7TTwqEaUm5Y"];
+KNOWN_BLOCKED.forEach((id) => { if (!S.blocked.includes(id)) S.blocked.push(id); });
 function renderSongs() {
   const q = $("#q").value.trim().toLowerCase();
-  const list = S.library.filter((s) => !q || (s.title + " " + s.author).toLowerCase().includes(q));
+  const off = (s) => S.blocked.includes(s.id);
+  const list = S.library.filter((s) => !q || (s.title + " " + s.author).toLowerCase().includes(q))
+    .sort((x, y) => off(x) - off(y)); // songs that can't play go last
   if (!S.library.length) {
     $("#songs").innerHTML = `<div class="empty">Todavía no hay canciones.<br>Abra <b>Ajustes</b> y pegue el enlace de la lista de YouTube.</div>`;
     return;
   }
   $("#songs").innerHTML = list.length ? list.map((s) => {
-    const on = s.id === S.current;
     const off = S.blocked.includes(s.id);
-    return `<button class="song ${on ? "picked" : ""} ${off ? "off" : ""}" data-id="${s.id}" ${off ? "disabled" : ""}>
-      <img src="https://i.ytimg.com/vi/${s.id}/mqdefault.jpg" alt="" loading="lazy">
-      <span><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author || "")}</div></span>
-      <span class="tag">${off ? "No disponible" : on ? "Escogida" : '+<span class="w"> Agregar</span>'}</span></button>`;
+    return `<button class="scard ${off ? "off" : ""}" data-id="${s.id}" ${off ? "disabled" : ""}>
+      <span class="pic" style="background-image:url(https://i.ytimg.com/vi/${s.id}/mqdefault.jpg)"><span class="go">${off ? "No disponible" : "Tocar"}</span></span>
+      <span class="t">${esc(songName(s.title))}</span><span class="a">${esc(songArtist(s))}</span></button>`;
   }).join("") : `<div class="empty">No se encontró “${esc(q)}”.</div>`;
-  document.querySelectorAll(".song").forEach((b) => (b.onclick = () => pick(b.dataset.id)));
+  document.querySelectorAll(".scard").forEach((b) => (b.onclick = () => openSong(b.dataset.id)));
 }
 $("#q").addEventListener("input", renderSongs);
+function note(t) { const d = $("#done"); d.innerHTML = t; d.classList.toggle("on", !!t); }
 
-// One song at a time: tapping a song puts it on the right and replaces the one before.
-function pick(id) {
-  if (S.blocked.includes(id)) return;
-  const wasPlaying = player && player.getPlayerState && player.getPlayerState() === 1;
+// Tap a song: it plays right away, full screen, with a small bar of big buttons.
+let idleTimer = null, tipTimer = null;
+function wake() {
+  $("#bar").classList.remove("idle");
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => { if (player && player.getPlayerState && player.getPlayerState() === 1) $("#bar").classList.add("idle"); }, 3500);
+}
+function openSong(id) {
+  if (S.blocked.includes(id) || !player || !player.loadVideoById) return;
   S.current = id; save();
-  $("#done").classList.remove("on"); $("#next").classList.remove("pulse");
-  if (player && player.cueVideoById) {
-    player.setVolume(S.volume);
-    if (wasPlaying) player.loadVideoById(id); else player.cueVideoById(id);
-  }
-  renderSongs(); renderNow(wasPlaying ? "playing" : "ready");
-  if (isPhone()) $("#s-musica").scrollTo({ top: 0, behavior: "smooth" }); // the player is at the top on a phone
+  note(""); $("#next").classList.remove("pulse");
+  const st = $("#stage");
+  st.classList.add("on");
+  const fs = st.requestFullscreen || st.webkitRequestFullscreen; // real full screen where allowed (Mac)
+  if (fs) { try { const r = fs.call(st); if (r && r.catch) r.catch(() => {}); } catch {} }
+  player.setVolume(S.volume);
+  player.loadVideoById(id);
+  $("#stageTip").classList.remove("hide");
+  clearTimeout(tipTimer); tipTimer = setTimeout(() => $("#stageTip").classList.add("hide"), 4000);
+  wake();
 }
-function renderNow(state) {
-  const st = $("#status");
-  if (!S.current) { st.textContent = "Sin canción"; st.className = "status"; $("#now").textContent = "Toque una canción de la lista para escogerla."; }
-  else {
-    $("#now").textContent = songById(S.current).title;
-    const t = { playing: ["Sonando", "playing"], stopped: ["Detenida", "stopped"], ended: ["Terminó", "stopped"], ready: ["Lista para tocar", ""] }[state] || ["Lista para tocar", ""];
-    st.textContent = t[0]; st.className = "status " + t[1];
-  }
-  $("#play").disabled = !S.current; $("#pause").disabled = !S.current; $("#vidFull").disabled = !S.current;
+function closeSong() {
+  pauseMusic();
+  $("#stage").classList.remove("on");
+  const el = document.fullscreenElement || document.webkitFullscreenElement;
+  if (el) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
 }
-function renderVol() { $("#volNum").textContent = S.volume + "%"; $("#volDown").disabled = S.volume <= 0; $("#volUp").disabled = S.volume >= 100; }
+const songOpen = () => $("#stage").classList.contains("on");
+function renderNow() {}
+function renderVol() { $("#volNum").textContent = S.volume + "%"; }
 function setVol(v) {
   S.volume = Math.max(0, Math.min(100, v)); save(); renderVol();
   if (player && player.setVolume) { player.setVolume(S.volume); if (S.volume > 0) player.unMute(); }
@@ -497,50 +503,31 @@ $("#play").onclick = () => {
   if (!player || !S.current) return;
   player.setVolume(S.volume);
   const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
-  if (loaded !== S.current) player.loadVideoById(S.current);
-  else player.playVideo();
-  $("#done").classList.remove("on");
+  if (loaded !== S.current) player.loadVideoById(S.current); else player.playVideo();
+  wake();
 };
-$("#pause").onclick = pauseMusic;
-
-// Big video: fills the whole screen so everyone on Zoom can read the lyrics.
-// Uses real full screen where the browser allows it (Mac); on iPhone it fills the page instead.
-function enterBigVideo() {
-  const w = $("#vidWrap");
-  w.classList.add("bigvid");
-  const fs = w.requestFullscreen || w.webkitRequestFullscreen;
-  if (fs) { try { const r = fs.call(w); if (r && r.catch) r.catch(() => {}); } catch {} }
-}
-function exitBigVideo() {
-  $("#vidWrap").classList.remove("bigvid");
-  const el = document.fullscreenElement || document.webkitFullscreenElement;
-  if (el) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-}
-$("#vidFull").onclick = enterBigVideo;
-$("#vidExit").onclick = exitBigVideo;
-["fullscreenchange", "webkitfullscreenchange"].forEach((ev) => document.addEventListener(ev, () => {
-  if (!(document.fullscreenElement || document.webkitFullscreenElement)) $("#vidWrap").classList.remove("bigvid");
-}));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#vidWrap").classList.contains("bigvid")) exitBigVideo(); });
-$("#volDown").onclick = () => setVol(S.volume - 10);
-$("#volUp").onclick = () => setVol(S.volume + 10);
+$("#pause").onclick = () => { pauseMusic(); wake(); };
+$("#other").onclick = closeSong;
+$("#volDown").onclick = () => { setVol(S.volume - 10); wake(); };
+$("#volUp").onclick = () => { setVol(S.volume + 10); wake(); };
+["mousemove", "touchstart", "click"].forEach((ev) => $("#stage").addEventListener(ev, wake, { passive: true }));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && songOpen()) closeSong(); });
 renderVol();
 
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("yt", {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
-      onReady: () => { player.setVolume(S.volume); if (S.current) player.cueVideoById(S.current); renderNow("ready"); },
+      onReady: () => player.setVolume(S.volume),
       onStateChange: (e) => {
-        if (e.data === YT.PlayerState.PLAYING) renderNow("playing");
-        else if (e.data === YT.PlayerState.PAUSED) renderNow("stopped");
-        else if (e.data === YT.PlayerState.ENDED) { renderNow("ended"); $("#done").classList.add("on"); $("#next").classList.add("pulse"); }
+        if (e.data === YT.PlayerState.ENDED && songOpen()) { closeSong(); note("La canción terminó. Toque otra canción o presione <b>Siguiente</b>."); $("#next").classList.add("pulse"); }
+        if (e.data === YT.PlayerState.PAUSED) $("#bar").classList.remove("idle");
       },
       onError: () => { // YouTube won't play this song outside YouTube: mark it and ask for another
         const id = S.current;
         if (id && !S.blocked.includes(id)) S.blocked.push(id);
-        S.current = ""; save(); renderSongs(); renderNow();
-        $("#now").textContent = "Esa canción no se puede tocar aquí. Escoja otra.";
+        S.current = ""; save(); closeSong(); renderSongs();
+        note("Esa canción no se puede tocar aquí. Escoja otra.");
       },
     },
   });
