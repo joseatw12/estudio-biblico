@@ -332,6 +332,7 @@ function go(i) {
   const step = v[cur];
   $("#s-" + step.id).classList.add("on");
   if (step.id !== "musica") pauseMusic();
+  else if (S.playlist && !S.library.length && window.YT && YT.Player) loadLibrary(); // try again if the list wasn't readable before
   if (step.id === "eventos") loadEvents();
   if (step.id === "palabra" && S.passage && !$("#bFrame").src) showPassage();
   if (step.id === "anuncios") renderCards();
@@ -534,7 +535,13 @@ function playlistIdsFrom(list, index) {
     setTimeout(() => finish([]), 12000);
   });
 }
+let libLoading = false;
 async function loadLibrary() {
+  if (libLoading) return;
+  libLoading = true;
+  try { await loadLibraryNow(); } finally { libLoading = false; }
+}
+async function loadLibraryNow() {
   const list = listId(S.playlist);
   const msg = (t) => { $("#libmsg").textContent = t; $("#setmsg").textContent = t; };
   if (!list && !S.extra.length) { msg(""); renderSongs(); return; }
