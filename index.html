@@ -2,7 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grupo Semanal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#264653">
 <title>Grupo Semanal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23264653'/%3E%3Cpath d='M30 14h4v12h12v4H34v20h-4V30H18v-4h12z' fill='%23f4e9d8'/%3E%3C/svg%3E">
 <style>
@@ -16,8 +21,11 @@
   /* Montserrat (SIL Open Font License), same font as wwjdchurch.com, hosted here */
   @font-face { font-family: "Montserrat"; src: url("montserrat.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
   body { font-family: "Montserrat", -apple-system, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink);
-         display: grid; grid-template-rows: auto 1fr auto; height: 100vh; overflow: hidden; }
-  button { font: inherit; cursor: pointer; }
+         display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden;
+         -webkit-text-size-adjust: 100%; }
+  button { font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  header { padding-top: max(10px, env(safe-area-inset-top)); padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+  footer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 
   /* top bar */
   header { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--accent); color: #fff; }
@@ -109,6 +117,70 @@
   .set textarea { min-height: 120px; }
   .set .row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
   .msg { font-size: 16px; color: var(--muted); min-height: 20px; }
+
+  /* ---------- iPhone / small screens ---------- */
+  @media (max-width: 760px) {
+    header { flex-wrap: wrap; gap: 8px; padding: 8px 12px 6px; padding-top: max(8px, env(safe-area-inset-top)); }
+    header .brand { font-size: 18px; flex: 1; }
+    #fs { display: none; }
+    .icon-btn { font-size: 15px; padding: 7px 12px; }
+    nav.steps { order: 3; flex: 1 0 100%; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    nav.steps::-webkit-scrollbar { display: none; }
+    nav.steps button { flex: none; white-space: nowrap; font-size: 14px; padding: 6px 11px; }
+
+    section.screen { padding: 14px 12px; -webkit-overflow-scrolling: touch; }
+
+    #s-oracion .date { font-size: 17px; }
+    #s-oracion h1 { font-size: clamp(36px, 11vw, 60px); }
+    #s-oracion .group { font-size: 20px; }
+    #s-oracion .pray { margin-top: 26px; font-size: 32px; }
+
+    .music-grid { display: flex; flex-direction: column; gap: 12px; flex: none; }
+    .music-grid .panel:last-child { order: -1; }
+    .panel { padding: 10px; }
+    .panel h2 { font-size: 19px; margin: 2px 2px 8px; }
+    .search { font-size: 17px; padding: 10px 12px; }
+    .songs { flex: none; overflow: visible; }
+    .song { gap: 10px; padding: 6px; }
+    .song img { width: 72px; height: 41px; }
+    .song .t { font-size: 15px; }
+    .song .a { font-size: 12px; }
+    .song .tag { font-size: 16px; min-width: 34px; text-align: center; padding: 6px 8px; border-radius: 10px; background: #eaf6f4; }
+    .song.picked .tag { background: var(--accent2); color: #fff; }
+    .song .tag .w { display: none; }
+    .song .t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .now { font-size: 17px; margin: 10px 2px 2px; min-height: 22px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .big { font-size: 17px; padding: 12px 10px; }
+    .vol { grid-column: 1 / -1; margin-left: 0; font-size: 15px; }
+    .vol input { flex: 1; width: auto; }
+    .ios .vol { display: none; } /* iPhone ignores page volume: use the side buttons */
+    .banner { font-size: 16px; }
+    .queue { font-size: 15px; padding-left: 22px; }
+
+    #s-anuncios h2 { font-size: 26px; margin-bottom: 12px; }
+    .cards { grid-template-columns: 1fr; gap: 10px; }
+    .card { font-size: 20px; padding: 16px; }
+
+    .frame-bar { gap: 8px; }
+    .frame-bar .ttl { font-size: 18px; }
+    #s-eventos .frame-bar .ttl { display: none; }
+    #evHome { flex: 1; font-size: 22px; padding: 8px 16px; }
+    #evHome small { font-size: 12px; }
+    .zoom button { font-size: 17px; padding: 8px 12px; }
+    #s-palabra .frame-bar .ttl { flex: 1 0 100%; }
+    .passage-in { flex: 1; min-width: 0; width: auto; font-size: 17px; padding: 10px 12px; }
+    #s-palabra .zoom { display: none; }
+    .frame { min-height: 0; }
+
+    footer { gap: 10px; padding: 10px 12px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+    footer .hint { display: none; }
+    #back { font-size: 17px; padding: 14px 16px; }
+    #next { flex: 1; min-width: 0; font-size: 19px; padding: 14px 12px; }
+
+    .set { padding: 16px; gap: 12px; }
+    .set .row .big { flex: 1 1 auto; }
+  }
 </style>
 </head>
 <body>
@@ -250,6 +322,8 @@ function renderSteps() {
   $("#steps").innerHTML = v.map((s, i) =>
     `<button data-i="${i}" class="${i === cur ? "on" : i < cur ? "done" : ""}">${i + 1}. ${s.name}</button>`).join("");
   document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => go(+b.dataset.i)));
+  const on = $("#steps .on"); // keep the current step visible on a phone
+  if (on && $("#steps").scrollWidth > $("#steps").clientWidth) on.scrollIntoView({ inline: "center", block: "nearest" });
 }
 function go(i) {
   const v = visible();
@@ -261,7 +335,7 @@ function go(i) {
   if (step.id === "eventos") loadEvents();
   if (step.id === "palabra" && S.passage && !$("#bFrame").src) showPassage();
   if (step.id === "anuncios") renderCards();
-  $("#back").style.visibility = cur === 0 ? "hidden" : "visible";
+  $("#back").style.display = cur === 0 ? "none" : "";
   const last = cur === v.length - 1;
   $("#next").textContent = last ? "Fin" : `Siguiente: ${v[cur + 1].name}`;
   $("#next").disabled = last;
@@ -275,6 +349,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
 });
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios");
+if (!document.documentElement.requestFullscreen) $("#fs").style.display = "none"; // iPhone Safari has no full screen for pages
 $("#fs").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
 
 // ---------- welcome ----------
@@ -291,7 +367,9 @@ function renderCards() {
 }
 
 // ---------- web frames (events, Bible) ----------
+const isPhone = () => matchMedia("(max-width: 760px)").matches;
 function applyZoom(frame, z) {
+  if (frame.id === "bFrame" && isPhone()) z = 1; // the Bible page already fits a phone at normal size
   frame.style.transform = `scale(${z})`;
   frame.style.width = `${100 / z}%`;
   frame.style.height = `${100 / z}%`;
@@ -354,7 +432,7 @@ function renderSongs() {
     return `<button class="song ${n >= 0 ? "picked" : ""} ${off ? "off" : ""}" data-id="${s.id}" ${off ? "disabled" : ""}>
       <img src="https://i.ytimg.com/vi/${s.id}/mqdefault.jpg" alt="" loading="lazy">
       <span><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author || "")}</div></span>
-      <span class="tag">${off ? "No disponible" : n >= 0 ? "Escogida #" + (n + 1) : "+ Agregar"}</span></button>`;
+      <span class="tag">${off ? "No disponible" : n >= 0 ? '<span class="w">Escogida </span>#' + (n + 1) : '+<span class="w"> Agregar</span>'}</span></button>`;
   }).join("") : `<div class="empty">No se encontró “${esc(q)}”.</div>`;
   document.querySelectorAll(".song").forEach((b) => (b.onclick = () => togglePick(b.dataset.id)));
 }
