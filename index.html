@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudio Bíblico</title>
+<title>Grupo Semanal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23264653'/%3E%3Cpath d='M30 14h4v12h12v4H34v20h-4V30H18v-4h12z' fill='%23f4e9d8'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -106,10 +106,10 @@
 </head>
 <body>
 <header>
-  <div class="brand">✝ Estudio Bíblico</div>
+  <div class="brand">Grupo Semanal</div>
   <nav class="steps" id="steps"></nav>
-  <button class="icon-btn" id="fs" title="Pantalla completa">⛶</button>
-  <button class="icon-btn" id="gear" title="Ajustes">⚙︎ Ajustes</button>
+  <button class="icon-btn" id="fs" title="Pantalla completa">Pantalla completa</button>
+  <button class="icon-btn" id="gear" title="Ajustes">Ajustes</button>
 </header>
 
 <main>
@@ -117,13 +117,13 @@
     <div class="date" id="today"></div>
     <h1>Bienvenidos</h1>
     <div class="group" id="groupName"></div>
-    <div class="pray">🙏 Oremos</div>
+    <div class="pray">Oremos</div>
   </section>
 
   <section class="screen" id="s-musica">
     <div class="music-grid">
       <div class="panel">
-        <h2>🎵 Alabanzas</h2>
+        <h2>Alabanzas</h2>
         <input class="search" id="q" placeholder="Buscar canción…" autocomplete="off">
         <div class="songs" id="songs"></div>
         <div class="msg" id="libmsg"></div>
@@ -132,34 +132,34 @@
         <div class="player-wrap"><div id="yt"></div></div>
         <div class="now" id="now">Toque las canciones de la lista para escogerlas.</div>
         <div class="controls">
-          <button class="big" id="play">▶ Reproducir</button>
-          <button class="big alt" id="pause">⏸ Pausa</button>
-          <button class="big alt" id="skip">⏭ Siguiente canción</button>
+          <button class="big" id="play">Reproducir</button>
+          <button class="big alt" id="pause">Pausa</button>
+          <button class="big alt" id="skip">Siguiente canción</button>
           <button class="big alt" id="clear">Borrar lista</button>
-          <div class="vol">🔈 <input type="range" id="vol" min="0" max="100" step="5"> 🔊</div>
+          <div class="vol">Volumen <input type="range" id="vol" min="0" max="100" step="5"></div>
         </div>
-        <div class="banner" id="done">✅ La música terminó. Presione <b>Siguiente</b> para los anuncios.</div>
+        <div class="banner" id="done">La música terminó. Presione <b>Siguiente</b> para los anuncios.</div>
         <ol class="queue" id="queue"></ol>
       </div>
     </div>
   </section>
 
   <section class="screen" id="s-anuncios">
-    <h2>📢 Anuncios</h2>
+    <h2>Anuncios</h2>
     <div class="cards" id="cards"></div>
   </section>
 
   <section class="screen" id="s-eventos">
     <div class="frame-bar">
-      <div class="ttl">📅 Eventos de la iglesia</div>
-      <div class="zoom"><button data-z="-">A−</button> <button data-z="+">A+</button> <button id="reloadEv">↻</button></div>
+      <div class="ttl">Eventos de la iglesia</div>
+      <div class="zoom"><button data-z="-">A−</button> <button data-z="+">A+</button> <button id="reloadEv">Recargar</button></div>
     </div>
     <div class="frame"><iframe id="evFrame" title="Eventos de la iglesia" referrerpolicy="no-referrer"></iframe></div>
   </section>
 
   <section class="screen" id="s-palabra">
     <div class="frame-bar">
-      <div class="ttl">📖 La Palabra <small style="font-size:18px;color:var(--muted)">(RVR1960)</small></div>
+      <div class="ttl">La Palabra <small style="font-size:18px;color:var(--muted)">(RVR1960)</small></div>
       <input class="passage-in" id="passage" placeholder="Ej.: Juan 3:1-21" autocomplete="off">
       <button class="big" id="showP">Mostrar</button>
       <div class="zoom"><button data-z="-">A−</button> <button data-z="+">A+</button></div>
@@ -169,14 +169,14 @@
 </main>
 
 <footer>
-  <button id="back">◀ Atrás</button>
-  <div class="hint" id="hint">Use el botón <b>Siguiente</b> o la flecha → del teclado</div>
-  <button id="next">Siguiente ▶</button>
+  <button id="back">Atrás</button>
+  <div class="hint" id="hint">Use el botón <b>Siguiente</b> o la flecha derecha del teclado</div>
+  <button id="next">Siguiente</button>
 </footer>
 
 <dialog id="settings">
   <form class="set" method="dialog" id="setForm">
-    <h2>⚙︎ Ajustes</h2>
+    <h2>Ajustes</h2>
     <label>Nombre del grupo
       <input name="group" placeholder="Ej.: Grupo de los martes">
     </label>
@@ -197,7 +197,7 @@
     </label>
     <div class="msg" id="setmsg"></div>
     <div class="row">
-      <button type="button" class="big alt" id="reloadLib">↻ Actualizar canciones</button>
+      <button type="button" class="big alt" id="reloadLib">Actualizar canciones</button>
       <button value="cancel" class="big alt">Cancelar</button>
       <button value="save" class="big" id="saveSet">Guardar</button>
     </div>
@@ -255,7 +255,7 @@ function go(i) {
   if (step.id === "anuncios") renderCards();
   $("#back").style.visibility = cur === 0 ? "hidden" : "visible";
   const last = cur === v.length - 1;
-  $("#next").textContent = last ? "✔ Fin" : `Siguiente ▶  ${v[cur + 1].name}`;
+  $("#next").textContent = last ? "Fin" : `Siguiente: ${v[cur + 1].name}`;
   $("#next").disabled = last;
   $("#next").classList.remove("pulse");
   renderSteps();
@@ -334,7 +334,7 @@ function renderSongs() {
   const q = $("#q").value.trim().toLowerCase();
   const list = S.library.filter((s) => !q || (s.title + " " + s.author).toLowerCase().includes(q));
   if (!S.library.length) {
-    $("#songs").innerHTML = `<div class="empty">Todavía no hay canciones.<br>Abra <b>⚙︎ Ajustes</b> y pegue el enlace de la lista de YouTube.</div>`;
+    $("#songs").innerHTML = `<div class="empty">Todavía no hay canciones.<br>Abra <b>Ajustes</b> y pegue el enlace de la lista de YouTube.</div>`;
     return;
   }
   $("#songs").innerHTML = list.length ? list.map((s) => {
@@ -343,7 +343,7 @@ function renderSongs() {
     return `<button class="song ${n >= 0 ? "picked" : ""} ${off ? "off" : ""}" data-id="${s.id}" ${off ? "disabled" : ""}>
       <img src="https://i.ytimg.com/vi/${s.id}/mqdefault.jpg" alt="" loading="lazy">
       <span><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author || "")}</div></span>
-      <span class="tag">${off ? "No disponible" : n >= 0 ? "#" + (n + 1) + " ✓" : "+ Agregar"}</span></button>`;
+      <span class="tag">${off ? "No disponible" : n >= 0 ? "Escogida #" + (n + 1) : "+ Agregar"}</span></button>`;
   }).join("") : `<div class="empty">No se encontró “${esc(q)}”.</div>`;
   document.querySelectorAll(".song").forEach((b) => (b.onclick = () => togglePick(b.dataset.id)));
 }
@@ -356,8 +356,8 @@ function togglePick(id) {
   save(); renderSongs(); renderQueue();
 }
 function renderQueue() {
-  $("#queue").innerHTML = S.queue.map((id, i) => `<li class="${i === playing ? "playing" : ""}">${i === playing ? "▶ " : ""}${esc(songById(id).title)}</li>`).join("");
-  if (playing < 0 && !ended) $("#now").textContent = S.queue.length ? `${S.queue.length} canción(es) escogida(s). Presione ▶ Reproducir.` : "Toque las canciones de la lista para escogerlas.";
+  $("#queue").innerHTML = S.queue.map((id, i) => `<li class="${i === playing ? "playing" : ""}">${i === playing ? "Sonando: " : ""}${esc(songById(id).title)}</li>`).join("");
+  if (playing < 0 && !ended) $("#now").textContent = S.queue.length ? `${S.queue.length} canción(es) escogida(s). Presione Reproducir.` : "Toque las canciones de la lista para escogerlas.";
 }
 $("#q").addEventListener("input", renderSongs);
 
@@ -368,7 +368,7 @@ function playAt(i) {
   $("#done").classList.remove("on");
   player.setVolume(S.volume);
   player.loadVideoById(S.queue[i]);
-  $("#now").textContent = "▶ " + songById(S.queue[i]).title;
+  $("#now").textContent = "Sonando: " + songById(S.queue[i]).title;
   renderQueue();
 }
 function finished() {
