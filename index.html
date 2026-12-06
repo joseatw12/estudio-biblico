@@ -13,7 +13,9 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink);
+  /* Montserrat (SIL Open Font License), same font as wwjdchurch.com, hosted here */
+  @font-face { font-family: "Montserrat"; src: url("montserrat.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  body { font-family: "Montserrat", -apple-system, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink);
          display: grid; grid-template-rows: auto 1fr auto; height: 100vh; overflow: hidden; }
   button { font: inherit; cursor: pointer; }
 
@@ -35,9 +37,9 @@
   #s-oracion { align-items: center; justify-content: center; text-align: center;
                background: radial-gradient(ellipse at center, #fffaf0 0%, var(--bg) 70%); }
   #s-oracion .date { font-size: 26px; color: var(--muted); letter-spacing: .5px; }
-  #s-oracion h1 { font-size: clamp(44px, 7vw, 84px); margin: 10px 0 6px; color: var(--accent); font-family: Georgia, "Times New Roman", serif; }
+  #s-oracion h1 { font-size: clamp(44px, 7vw, 84px); margin: 10px 0 6px; color: var(--accent); font-family: inherit; font-weight: 900; letter-spacing: -0.01em; }
   #s-oracion .group { font-size: 28px; color: var(--muted); }
-  #s-oracion .pray { margin-top: 38px; font-size: clamp(34px, 5vw, 56px); font-family: Georgia, serif; color: var(--ink); }
+  #s-oracion .pray { margin-top: 38px; font-size: clamp(34px, 5vw, 56px); font-family: inherit; font-weight: 800; color: var(--ink); }
   #s-oracion .verse { margin-top: 18px; font-size: 22px; color: var(--muted); font-style: italic; max-width: 900px; }
 
   /* music */
@@ -71,13 +73,13 @@
   .banner.on { display: block; }
 
   /* announcements */
-  #s-anuncios h2, #s-palabra h2 { font-size: 34px; margin: 0 0 16px; font-family: Georgia, serif; color: var(--accent); }
+  #s-anuncios h2, #s-palabra h2 { font-size: 34px; margin: 0 0 16px; font-family: inherit; font-weight: 900; color: var(--accent); }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; font-size: 26px; line-height: 1.35; border-left: 8px solid var(--gold); white-space: pre-wrap; }
 
   /* web frames */
   .frame-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-  .frame-bar .ttl { font-size: 26px; font-weight: 700; color: var(--accent); font-family: Georgia, serif; margin-right: auto; }
+  .frame-bar .ttl { font-size: 26px; font-weight: 900; color: var(--accent); font-family: inherit; margin-right: auto; }
   .frame { flex: 1; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; position: relative; }
   .frame iframe { border: 0; width: 100%; height: 100%; transform-origin: 0 0; }
   #evHome { display: flex; flex-direction: column; align-items: center; line-height: 1.05; font-size: 28px; font-weight: 800; padding: 10px 34px; border-radius: 14px; border: 0; background: var(--gold); color: var(--accent); box-shadow: 0 2px 0 rgba(0,0,0,.15); cursor: pointer; }
