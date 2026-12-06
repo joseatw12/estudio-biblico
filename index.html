@@ -293,7 +293,7 @@ const DEFAULTS = {
   ann: "",
   events: "https://www.wwjdchurch.com/eventos",
   volume: 70,
-  passage: "",
+  passage: "Mateo 28",   // starting reading (RVR1960)
   zoomEv: 1, zoomB: 1.3,
   library: [],   // [{id, title, author}]
   extra: [],     // ids added one by one
@@ -301,6 +301,7 @@ const DEFAULTS = {
   blocked: [],   // ids YouTube refused to play here
 };
 let S = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || "{}"));
+if (!S.passage) S.passage = DEFAULTS.passage; // empty box = use the default reading
 if (Array.isArray(S.queue)) { if (!S.current && S.queue.length) S.current = S.queue[0]; delete S.queue; } // older version kept a list
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const $ = (s) => document.querySelector(s);
