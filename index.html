@@ -539,15 +539,18 @@ function selectSong(id) {
   S.current = id; save();
   note(""); $("#next").classList.remove("pulse");
   playState = "playing";
+  const loaded = (player && player.getVideoData && player.getVideoData().video_id) || "";
+  const isNewLoad = !same || loaded !== id;
+  if (isNewLoad) { muted = true; renderMute(); } // start muted so pre-roll ads stay silent on Zoom
   renderNow(); renderSongs();
   if (isPhone()) $("#s-musica").scrollTo({ top: 0, behavior: "smooth" });
   if (!player || !player.loadVideoById) { pendingPlay = id; return; }
   applyAudio();
-  const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
-  if (same && loaded === id) {
+  if (!isNewLoad) {
     if (player.getPlayerState && player.getPlayerState() !== 1) player.playVideo();
   } else {
     player.loadVideoById(id);
+    if (muted && player.mute) player.mute();
   }
 }
 function playCurrent() {
@@ -619,11 +622,20 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
       onReady: () => {
-        applyAudio();
-        if (pendingPlay) { const id = pendingPlay; pendingPlay = ""; player.loadVideoById(id); }
-        else if (S.current && !S.blocked.includes(S.current)) { player.cueVideoById(S.current); }
+        if (pendingPlay) {
+          muted = true; renderMute(); applyAudio();
+          const id = pendingPlay; pendingPlay = "";
+          player.loadVideoById(id);
+          if (player.mute) player.mute();
+        } else if (S.current && !S.blocked.includes(S.current)) {
+          muted = true; renderMute(); applyAudio();
+          player.cueVideoById(S.current);
+        } else {
+          applyAudio();
+        }
       },
       onStateChange: (e) => {
+        if (muted && player && player.mute) player.mute(); // keep muted through ad/video transitions
         if (e.data === YT.PlayerState.PLAYING) { playState = "playing"; renderSongs(); if (vidFsOpen()) wakeFsBar(); }
         if (e.data === YT.PlayerState.PAUSED) { if (playState !== "ended") playState = "paused"; renderSongs(); $("#fsBar").classList.remove("idle"); }
         if (e.data === YT.PlayerState.ENDED) {
