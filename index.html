@@ -47,46 +47,53 @@
   #s-oracion .date { font-size: 26px; color: var(--muted); letter-spacing: .5px; }
   #s-oracion h1 { font-size: clamp(44px, 7vw, 84px); margin: 10px 0 6px; color: var(--accent); font-family: inherit; font-weight: 900; letter-spacing: -0.01em; }
   #s-oracion .group { font-size: 28px; color: var(--muted); }
-  #s-oracion .pray { margin-top: 38px; font-size: clamp(34px, 5vw, 56px); font-family: inherit; font-weight: 800; color: var(--ink); }
   #s-oracion .verse { margin-top: 18px; font-size: 22px; color: var(--muted); font-style: italic; max-width: 900px; }
 
-  /* music */
-  .search { width: 100%; font-size: 20px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); margin-bottom: 10px; }
+  /* ---------- Alabanza (Option C: clean song list + player, manual full screen) ---------- */
   .empty { color: var(--muted); font-size: 18px; padding: 18px 8px; text-align: center; }
   .big { font-size: 22px; font-weight: 700; padding: 14px 22px; border-radius: 14px; border: 0; background: var(--accent2); color: #fff; }
   .big.alt { background: #e9e4da; color: var(--ink); }
-  .banner { display: none; margin-top: 10px; padding: 12px 16px; border-radius: 12px; background: #fff6dc; border: 1.5px solid var(--gold); font-size: 20px; }
+  .banner { display: none; padding: 10px 14px; border-radius: 12px; background: #fff6dc; border: 1.5px solid var(--gold); font-size: 18px; }
   .banner.on { display: block; }
 
-  /* ---------- Alabanza: song cards + big player ---------- */
-  #s-musica { gap: 14px; }
-  .mtop { display: flex; align-items: center; gap: 16px; }
-  .mtop h2 { margin: 0; font-size: 32px; font-weight: 900; color: var(--accent); }
-  .search { flex: 1; width: 100%; font-size: 22px; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--line); background: #fff; margin: 0; }
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; padding-bottom: 8px; }
-  .scard { display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 2px 0 var(--line); border: 0; padding: 0; color: var(--ink); }
-  .scard:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
-  .scard .pic { position: relative; aspect-ratio: 16/9; background: #222 center/cover no-repeat; }
-  .scard .go { position: absolute; right: 10px; bottom: 10px; background: var(--accent2); color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 16px; }
-  .scard .t { padding: 12px 14px 2px; font-size: 21px; font-weight: 800; line-height: 1.2; }
-  .scard .a { padding: 0 14px 14px; color: var(--muted); font-size: 15px; }
-  .scard.off { opacity: .45; cursor: not-allowed; }
-  .scard.off .go { background: var(--muted); }
-  .stage { position: fixed; inset: 0; z-index: 1000; background: #000; opacity: 0; pointer-events: none; visibility: hidden; }
-  .stage.on { opacity: 1; pointer-events: auto; visibility: visible; }
-  .stage-video, .stage-video > div, .stage-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .stage-tip { position: absolute; top: max(72px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 3; color: #fff; background: rgba(0,0,0,.55); padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 16px; transition: opacity .6s; white-space: nowrap; }
-  .stage-tip.hide { opacity: 0; }
-  .bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(26px, env(safe-area-inset-bottom)); z-index: 3; display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.96); padding: 14px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: opacity .5s; }
-  .bar.idle { opacity: .3; }
-  .bar:hover { opacity: 1; }
-  .ctl { font-size: 26px; font-weight: 800; padding: 16px 30px; border-radius: 16px; border: 0; cursor: pointer; white-space: nowrap; }
+  #s-musica { padding: 20px 22px; overflow: hidden; }
+  #s-musica.on { display: grid; grid-template-columns: clamp(260px, 29vw, 370px) minmax(0, 1fr); gap: 22px; min-height: 0; }
+  .mside { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .search { width: 100%; font-size: 19px; padding: 13px 16px; border-radius: 14px; border: 2px solid var(--line); background: #fff; margin: 0; }
+  .slist { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 3px; background: #fff; border-radius: 18px; padding: 8px; border: 1px solid var(--line); }
+  .sitem { text-align: left; padding: 13px 15px; border-radius: 12px; border: 0; background: transparent; font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .sitem small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .sitem:hover:not(:disabled) { background: #f4f0e8; }
+  .sitem.on { background: var(--accent2); color: #fff; }
+  .sitem.on:hover:not(:disabled) { background: var(--accent2); }
+  .sitem.on small { color: #e0f3f0; }
+  .sitem.off { opacity: .45; cursor: not-allowed; }
+
+  .mmain { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .vbox { position: relative; flex: 1; min-height: 200px; width: 100%; background: #141a1d; border-radius: 16px; overflow: hidden; }
+  .vbox-media, .vbox-media > div, .vbox-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vempty { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #dbe6ea; font-size: 24px; font-weight: 700; background: radial-gradient(ellipse at center, #253841 0%, #141a1d 75%); }
+  .vempty.hide { display: none; }
+  .vfs { position: absolute; right: 14px; top: 14px; z-index: 4; background: var(--gold); color: var(--accent); border: 0; font-weight: 900; font-size: 18px; padding: 12px 18px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.35); }
+  .vfs:hover { filter: brightness(1.05); }
+  .fs-bar { display: none; }
+  .vbox.is-fs { position: fixed; inset: 0; z-index: 1000; border-radius: 0; width: 100vw; height: 100vh; height: 100dvh; background: #000; }
+  .vbox.is-fs .vfs { display: none; }
+  .vbox.is-fs .fs-bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 5; display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.96); padding: 12px 14px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: opacity .45s; }
+  .vbox.is-fs .fs-bar.idle { opacity: .28; }
+  .vbox.is-fs .fs-bar:hover { opacity: 1; }
+  .vbox.is-fs .fs-bar .ctl { font-size: 22px; padding: 14px 24px; }
+  .vbox.is-fs .fs-bar .ctl.exit { background: var(--gold); color: var(--accent); }
+
+  .mtitle { font-size: clamp(22px, 2.3vw, 32px); font-weight: 900; color: var(--accent); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mrow { display: flex; gap: 14px; align-items: center; }
+  .ctl { font-size: 28px; font-weight: 800; padding: 18px 24px; border-radius: 16px; border: 0; cursor: pointer; white-space: nowrap; }
+  .mrow .ctl { flex: 1; }
   .ctl.play { background: var(--accent2); color: #fff; }
   .ctl.stop { background: #c0392b; color: #fff; }
-  .ctl.other { background: var(--gold); color: var(--accent); }
-  .vol { display: inline-flex; align-items: center; gap: 10px; }
+  .vol { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .vol button { width: 54px; height: 54px; border-radius: 50%; border: 0; background: #e9e4da; font-size: 30px; font-weight: 900; color: var(--ink); cursor: pointer; }
-  .vol span { min-width: 66px; text-align: center; font-size: 24px; font-weight: 900; color: var(--accent); }
+  .vol span { min-width: 64px; text-align: center; font-size: 24px; font-weight: 900; color: var(--accent); }
   .ios .vol { display: none; }
 
   /* announcements */
@@ -142,26 +149,31 @@
     #s-oracion .date { font-size: 17px; }
     #s-oracion h1 { font-size: clamp(36px, 11vw, 60px); }
     #s-oracion .group { font-size: 20px; }
-    #s-oracion .pray { margin-top: 26px; font-size: 32px; }
 
-    .search { font-size: 17px; padding: 10px 12px; }
     .big { font-size: 17px; padding: 12px 10px; }
-    .banner { font-size: 16px; }
+    .banner { font-size: 15px; padding: 9px 12px; }
 
-    .mtop { gap: 10px; }
-    .mtop h2 { font-size: 22px; }
+    #s-musica { padding: 12px; overflow: auto; }
+    #s-musica.on { display: flex; flex-direction: column; gap: 12px; }
+    .mmain { order: -1; gap: 10px; flex-shrink: 0; }
+    .vbox { flex: none; min-height: 0; aspect-ratio: 16/9; border-radius: 12px; }
+    .vempty { font-size: 17px; padding: 16px; }
+    .vfs { font-size: 14px; padding: 8px 12px; right: 8px; top: 8px; border-radius: 10px; }
+    .vbox.is-fs { aspect-ratio: auto; }
+    .vbox.is-fs .vbox-media { bottom: calc(88px + env(safe-area-inset-bottom)); height: auto; }
+    .vbox.is-fs .fs-bar.idle { opacity: 1; }
+    .vbox.is-fs .fs-bar { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; width: calc(100% - 20px); bottom: max(12px, env(safe-area-inset-bottom)); }
+    .vbox.is-fs .fs-bar .ctl { font-size: 16px; padding: 11px 14px; flex: 1; }
+    .mtitle { font-size: 20px; }
+    .mrow { gap: 8px; flex-wrap: wrap; }
+    .ctl { font-size: 18px; padding: 13px 14px; border-radius: 12px; }
+    .vol button { width: 42px; height: 42px; font-size: 22px; }
+    .vol span { font-size: 18px; min-width: 48px; }
+    .mside { gap: 8px; flex-shrink: 0; }
     .search { font-size: 17px; padding: 10px 12px; }
-    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .scard .t { font-size: 15px; padding: 8px 10px 2px; }
-    .scard .a { font-size: 12px; padding: 0 10px 10px; }
-    .scard .go { font-size: 12px; padding: 4px 10px; right: 6px; bottom: 6px; }
-    .stage-tip { display: none; }
-    .stage-video { bottom: calc(96px + env(safe-area-inset-bottom)); height: auto; }
-    .bar.idle { opacity: 1; }
-    .bar { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; width: calc(100% - 24px); }
-    .ctl { font-size: 18px; padding: 12px 16px; flex: 1; }
-    .vol button { width: 44px; height: 44px; font-size: 24px; }
-    .vol span { font-size: 18px; min-width: 50px; }
+    .slist { overflow: visible; flex: none; padding: 6px; border-radius: 14px; }
+    .sitem { font-size: 16px; padding: 11px 12px; }
+    .sitem small { font-size: 13px; }
     #s-anuncios h2 { font-size: 26px; margin-bottom: 12px; }
     .cards { grid-template-columns: 1fr; gap: 10px; }
     .card { font-size: 20px; padding: 16px; }
@@ -200,14 +212,34 @@
     <div class="date" id="today"></div>
     <h1>Bienvenidos</h1>
     <div class="group" id="groupName"></div>
-    <div class="pray">Oremos</div>
   </section>
 
   <section class="screen" id="s-musica">
-    <div class="mtop"><h2>Alabanzas</h2><input class="search" id="q" placeholder="Buscar canción…" autocomplete="off"></div>
-    <div class="banner" id="done"></div>
-    <div class="cards-grid" id="songs"></div>
-    <div class="msg" id="libmsg"></div>
+    <div class="mside">
+      <input class="search" id="q" placeholder="Buscar canción…" autocomplete="off">
+      <div class="slist" id="songs"></div>
+      <div class="msg" id="libmsg"></div>
+    </div>
+    <div class="mmain">
+      <div class="vbox" id="vbox">
+        <div class="vbox-media"><div id="yt"></div></div>
+        <div class="vempty" id="vempty">Escoja una canción de la lista</div>
+        <button class="vfs" id="vidFs">Pantalla completa</button>
+        <div class="fs-bar" id="fsBar">
+          <button class="ctl play" id="fsPlay">Play</button>
+          <button class="ctl stop" id="fsPause">Stop</button>
+          <div class="vol"><button id="fsVolDown" aria-label="Bajar volumen">−</button><span id="fsVolNum">70%</span><button id="fsVolUp" aria-label="Subir volumen">+</button></div>
+          <button class="ctl exit" id="fsExit">Salir de pantalla completa</button>
+        </div>
+      </div>
+      <div class="mtitle" id="nowTitle">Escoja una canción</div>
+      <div class="mrow">
+        <button class="ctl play" id="play">Play</button>
+        <button class="ctl stop" id="pause">Stop</button>
+        <div class="vol"><button id="volDown" aria-label="Bajar volumen">−</button><span id="volNum">70%</span><button id="volUp" aria-label="Subir volumen">+</button></div>
+      </div>
+      <div class="banner" id="done"></div>
+    </div>
   </section>
 
   <section class="screen" id="s-anuncios">
@@ -240,18 +272,6 @@
   <div class="hint" id="hint">Use el botón <b>Siguiente</b> o la flecha derecha del teclado</div>
   <button id="next">Siguiente</button>
 </footer>
-
-<!-- Big player: the song fills the whole screen so everyone on Zoom can read the lyrics -->
-<div class="stage" id="stage">
-  <div class="stage-video"><div id="yt"></div></div>
-  <div class="stage-tip" id="stageTip">Las letras se ven en grande para todos en Zoom</div>
-  <div class="bar" id="bar">
-    <button class="ctl play" id="play">Play</button>
-    <button class="ctl stop" id="pause">Stop</button>
-    <div class="vol"><button id="volDown" aria-label="Bajar volumen">−</button><span id="volNum">70%</span><button id="volUp" aria-label="Subir volumen">+</button></div>
-    <button class="ctl other" id="other">Otra canción</button>
-  </div>
-</div>
 
 <dialog id="settings">
   <form class="set" method="dialog" id="setForm">
@@ -332,7 +352,7 @@ function go(i) {
   document.querySelectorAll("section.screen").forEach((s) => s.classList.remove("on"));
   const step = v[cur];
   $("#s-" + step.id).classList.add("on");
-  if (step.id !== "musica") { if (songOpen()) closeSong(); else pauseMusic(); }
+  if (step.id !== "musica") { if (vidFsOpen()) exitVidFs(); pauseMusic(); }
   else if (S.playlist && !S.library.length && window.YT && YT.Player) loadLibrary(); // try again if the list wasn't readable before
   if (step.id === "eventos") loadEvents();
   if (step.id === "palabra" && S.passage && !$("#bFrame").src) showPassage();
@@ -445,6 +465,9 @@ function songArtist(s) {
 // Songs whose owners block playing outside YouTube (checked 6 Dec 2026). New ones get marked the first time they fail.
 const KNOWN_BLOCKED = ["es34Nr2JovU", "8yQkqE0Q72o", "PdakX1mFKwU", "xLG8rF-Gxbc", "n0MwMthUjCI", "LveZsAhVbws", "xe4KumGJJso", "7TTwqEaUm5Y"];
 KNOWN_BLOCKED.forEach((id) => { if (!S.blocked.includes(id)) S.blocked.push(id); });
+let playState = "idle"; // "idle" | "playing" | "paused" | "ended"
+let pendingPlay = "";
+
 function renderSongs() {
   const q = $("#q").value.trim().toLowerCase();
   const off = (s) => S.blocked.includes(s.id);
@@ -454,80 +477,129 @@ function renderSongs() {
     $("#songs").innerHTML = `<div class="empty">Todavía no hay canciones.<br>Abra <b>Ajustes</b> y pegue el enlace de la lista de YouTube.</div>`;
     return;
   }
+  const statusLabel = { playing: "Sonando", paused: "Detenida", ended: "Terminó" };
+  const top = $("#songs").scrollTop;
   $("#songs").innerHTML = list.length ? list.map((s) => {
-    const off = S.blocked.includes(s.id);
-    return `<button class="scard ${off ? "off" : ""}" data-id="${s.id}" ${off ? "disabled" : ""}>
-      <span class="pic" style="background-image:url(https://i.ytimg.com/vi/${s.id}/mqdefault.jpg)"><span class="go">${off ? "No disponible" : "Tocar"}</span></span>
-      <span class="t">${esc(songName(s.title))}</span><span class="a">${esc(songArtist(s))}</span></button>`;
+    const blocked = S.blocked.includes(s.id);
+    const active = !blocked && s.id === S.current;
+    const sub = blocked ? "No disponible" : active ? (statusLabel[playState] || songArtist(s)) : songArtist(s);
+    return `<button class="sitem ${active ? "on" : ""} ${blocked ? "off" : ""}" data-id="${s.id}" ${blocked ? "disabled" : ""}>${esc(songName(s.title))}<small>${esc(sub)}</small></button>`;
   }).join("") : `<div class="empty">No se encontró “${esc(q)}”.</div>`;
-  document.querySelectorAll(".scard").forEach((b) => (b.onclick = () => openSong(b.dataset.id)));
+  $("#songs").scrollTop = top;
+  document.querySelectorAll(".sitem").forEach((b) => (b.onclick = () => selectSong(b.dataset.id)));
 }
 $("#q").addEventListener("input", renderSongs);
 function note(t) { const d = $("#done"); d.innerHTML = t; d.classList.toggle("on", !!t); }
 
-// Tap a song: it plays right away, full screen, with a small bar of big buttons.
-let idleTimer = null, tipTimer = null;
-function wake() {
-  $("#bar").classList.remove("idle");
+// Option C: selecting a song plays it in place on the right (never auto full screen).
+let idleTimer = null;
+const vidFsOpen = () => $("#vbox").classList.contains("is-fs");
+function wakeFsBar() {
+  $("#fsBar").classList.remove("idle");
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => { if (player && player.getPlayerState && player.getPlayerState() === 1) $("#bar").classList.add("idle"); }, 3500);
+  idleTimer = setTimeout(() => { if (vidFsOpen() && player && player.getPlayerState && player.getPlayerState() === 1) $("#fsBar").classList.add("idle"); }, 3500);
 }
-function openSong(id) {
-  if (S.blocked.includes(id) || !player || !player.loadVideoById) return;
+function enterVidFs() {
+  const box = $("#vbox");
+  box.classList.add("is-fs");
+  const fs = box.requestFullscreen || box.webkitRequestFullscreen;
+  if (fs) { try { const r = fs.call(box); if (r && r.catch) r.catch(() => {}); } catch {} }
+  wakeFsBar();
+}
+function exitVidFs() {
+  $("#vbox").classList.remove("is-fs");
+  $("#fsBar").classList.remove("idle");
+  const el = document.fullscreenElement || document.webkitFullscreenElement;
+  if (el === $("#vbox")) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
+}
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && vidFsOpen()) { $("#vbox").classList.remove("is-fs"); $("#fsBar").classList.remove("idle"); }
+});
+
+function renderNow() {
+  const has = S.current && !S.blocked.includes(S.current);
+  const s = has ? songById(S.current) : null;
+  $("#nowTitle").textContent = s ? songName(s.title) : "Escoja una canción";
+  $("#vempty").classList.toggle("hide", !!has);
+  $("#vidFs").style.display = has ? "" : "none";
+}
+function selectSong(id) {
+  if (S.blocked.includes(id)) return;
+  const same = S.current === id;
   S.current = id; save();
   note(""); $("#next").classList.remove("pulse");
-  const st = $("#stage");
-  st.classList.add("on");
-  const fs = st.requestFullscreen || st.webkitRequestFullscreen; // real full screen where allowed (Mac)
-  if (fs) { try { const r = fs.call(st); if (r && r.catch) r.catch(() => {}); } catch {} }
+  playState = "playing";
+  renderNow(); renderSongs();
+  if (isPhone()) $("#s-musica").scrollTo({ top: 0, behavior: "smooth" });
+  if (!player || !player.loadVideoById) { pendingPlay = id; return; }
   player.setVolume(S.volume);
-  player.loadVideoById(id);
-  $("#stageTip").classList.remove("hide");
-  clearTimeout(tipTimer); tipTimer = setTimeout(() => $("#stageTip").classList.add("hide"), 4000);
-  wake();
+  const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
+  if (same && loaded === id) {
+    if (player.getPlayerState && player.getPlayerState() !== 1) player.playVideo();
+  } else {
+    player.loadVideoById(id);
+  }
 }
-function closeSong() {
-  pauseMusic();
-  $("#stage").classList.remove("on");
-  const el = document.fullscreenElement || document.webkitFullscreenElement;
-  if (el) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
+function playCurrent() {
+  if (!player || !S.current || S.blocked.includes(S.current)) return;
+  note(""); $("#next").classList.remove("pulse");
+  player.setVolume(S.volume);
+  const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
+  playState = "playing"; renderSongs();
+  if (loaded !== S.current) player.loadVideoById(S.current); else player.playVideo();
+  if (vidFsOpen()) wakeFsBar();
 }
-const songOpen = () => $("#stage").classList.contains("on");
-function renderNow() {}
-function renderVol() { $("#volNum").textContent = S.volume + "%"; }
+function pauseMusic() {
+  try { if (player && player.getPlayerState && player.getPlayerState() === 1) player.pauseVideo(); } catch {}
+  if (S.current && playState === "playing") { playState = "paused"; renderSongs(); }
+  if (vidFsOpen()) wakeFsBar();
+}
+function renderVol() { $("#volNum").textContent = S.volume + "%"; $("#fsVolNum").textContent = S.volume + "%"; }
 function setVol(v) {
   S.volume = Math.max(0, Math.min(100, v)); save(); renderVol();
   if (player && player.setVolume) { player.setVolume(S.volume); if (S.volume > 0) player.unMute(); }
+  if (vidFsOpen()) wakeFsBar();
 }
-function pauseMusic() { try { if (player && player.getPlayerState() === 1) player.pauseVideo(); } catch {} }
-$("#play").onclick = () => {
-  if (!player || !S.current) return;
-  player.setVolume(S.volume);
-  const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
-  if (loaded !== S.current) player.loadVideoById(S.current); else player.playVideo();
-  wake();
-};
-$("#pause").onclick = () => { pauseMusic(); wake(); };
-$("#other").onclick = closeSong;
-$("#volDown").onclick = () => { setVol(S.volume - 10); wake(); };
-$("#volUp").onclick = () => { setVol(S.volume + 10); wake(); };
-["mousemove", "touchstart", "click"].forEach((ev) => $("#stage").addEventListener(ev, wake, { passive: true }));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && songOpen()) closeSong(); });
+$("#play").onclick = playCurrent;
+$("#fsPlay").onclick = playCurrent;
+$("#pause").onclick = pauseMusic;
+$("#fsPause").onclick = pauseMusic;
+$("#volDown").onclick = () => setVol(S.volume - 10);
+$("#volUp").onclick = () => setVol(S.volume + 10);
+$("#fsVolDown").onclick = () => setVol(S.volume - 10);
+$("#fsVolUp").onclick = () => setVol(S.volume + 10);
+$("#vidFs").onclick = enterVidFs;
+$("#fsExit").onclick = exitVidFs;
+["mousemove", "touchstart", "click"].forEach((ev) => $("#vbox").addEventListener(ev, () => { if (vidFsOpen()) wakeFsBar(); }, { passive: true }));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vidFsOpen()) exitVidFs(); });
 renderVol();
 
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("yt", {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
-      onReady: () => player.setVolume(S.volume),
+      onReady: () => {
+        player.setVolume(S.volume);
+        if (pendingPlay) { const id = pendingPlay; pendingPlay = ""; player.loadVideoById(id); }
+        else if (S.current && !S.blocked.includes(S.current)) { player.cueVideoById(S.current); }
+      },
       onStateChange: (e) => {
-        if (e.data === YT.PlayerState.ENDED && songOpen()) { closeSong(); note("La canción terminó. Toque otra canción o presione <b>Siguiente</b>."); $("#next").classList.add("pulse"); }
-        if (e.data === YT.PlayerState.PAUSED) $("#bar").classList.remove("idle");
+        if (e.data === YT.PlayerState.PLAYING) { playState = "playing"; renderSongs(); if (vidFsOpen()) wakeFsBar(); }
+        if (e.data === YT.PlayerState.PAUSED) { if (playState !== "ended") playState = "paused"; renderSongs(); $("#fsBar").classList.remove("idle"); }
+        if (e.data === YT.PlayerState.ENDED) {
+          playState = "ended";
+          if (vidFsOpen()) exitVidFs();
+          renderSongs();
+          note("La canción terminó. Escoja otra canción o presione <b>Siguiente</b>.");
+          $("#next").classList.add("pulse");
+        }
       },
       onError: () => { // YouTube won't play this song outside YouTube: mark it and ask for another
         const id = S.current;
         if (id && !S.blocked.includes(id)) S.blocked.push(id);
-        S.current = ""; save(); closeSong(); renderSongs();
+        S.current = ""; playState = "idle"; save();
+        if (vidFsOpen()) exitVidFs();
+        renderNow(); renderSongs();
         note("Esa canción no se puede tocar aquí. Escoja otra.");
       },
     },
