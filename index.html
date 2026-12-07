@@ -91,9 +91,14 @@
   .mrow .ctl { flex: 1; }
   .ctl.play { background: var(--accent2); color: #fff; }
   .ctl.stop { background: #c0392b; color: #fff; }
+  .ctl.mute { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #e9e4da; color: var(--ink); font-size: 22px; padding: 18px 20px; min-width: 148px; }
+  .ctl.mute.on { background: var(--accent); color: #fff; }
+  .ctl.mute svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .vbox.is-fs .fs-bar .ctl.mute { font-size: 20px; padding: 14px 18px; min-width: 132px; }
   .vol { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .vol button { width: 54px; height: 54px; border-radius: 50%; border: 0; background: #e9e4da; font-size: 30px; font-weight: 900; color: var(--ink); cursor: pointer; }
   .vol span { min-width: 64px; text-align: center; font-size: 24px; font-weight: 900; color: var(--accent); }
+  .vol.muted span { opacity: .4; text-decoration: line-through; }
   .ios .vol { display: none; }
 
   /* announcements */
@@ -167,6 +172,9 @@
     .mtitle { font-size: 20px; }
     .mrow { gap: 8px; flex-wrap: wrap; }
     .ctl { font-size: 18px; padding: 13px 14px; border-radius: 12px; }
+    .ctl.mute { font-size: 16px; padding: 13px 12px; min-width: 108px; gap: 6px; }
+    .ctl.mute svg { width: 19px; height: 19px; }
+    .vbox.is-fs .fs-bar .ctl.mute { font-size: 16px; padding: 11px 12px; min-width: 0; }
     .vol button { width: 42px; height: 42px; font-size: 22px; }
     .vol span { font-size: 18px; min-width: 48px; }
     .mside { gap: 8px; flex-shrink: 0; }
@@ -228,6 +236,7 @@
         <div class="fs-bar" id="fsBar">
           <button class="ctl play" id="fsPlay">Play</button>
           <button class="ctl stop" id="fsPause">Stop</button>
+          <button class="ctl mute" id="fsMute" aria-pressed="false"></button>
           <div class="vol"><button id="fsVolDown" aria-label="Bajar volumen">−</button><span id="fsVolNum">70%</span><button id="fsVolUp" aria-label="Subir volumen">+</button></div>
           <button class="ctl exit" id="fsExit">Salir de pantalla completa</button>
         </div>
@@ -236,6 +245,7 @@
       <div class="mrow">
         <button class="ctl play" id="play">Play</button>
         <button class="ctl stop" id="pause">Stop</button>
+        <button class="ctl mute" id="mute" aria-pressed="false"></button>
         <div class="vol"><button id="volDown" aria-label="Bajar volumen">−</button><span id="volNum">70%</span><button id="volUp" aria-label="Subir volumen">+</button></div>
       </div>
       <div class="banner" id="done"></div>
@@ -532,7 +542,7 @@ function selectSong(id) {
   renderNow(); renderSongs();
   if (isPhone()) $("#s-musica").scrollTo({ top: 0, behavior: "smooth" });
   if (!player || !player.loadVideoById) { pendingPlay = id; return; }
-  player.setVolume(S.volume);
+  applyAudio();
   const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
   if (same && loaded === id) {
     if (player.getPlayerState && player.getPlayerState() !== 1) player.playVideo();
@@ -543,7 +553,7 @@ function selectSong(id) {
 function playCurrent() {
   if (!player || !S.current || S.blocked.includes(S.current)) return;
   note(""); $("#next").classList.remove("pulse");
-  player.setVolume(S.volume);
+  applyAudio();
   const loaded = (player.getVideoData && player.getVideoData().video_id) || "";
   playState = "playing"; renderSongs();
   if (loaded !== S.current) player.loadVideoById(S.current); else player.playVideo();
@@ -554,16 +564,45 @@ function pauseMusic() {
   if (S.current && playState === "playing") { playState = "paused"; renderSongs(); }
   if (vidFsOpen()) wakeFsBar();
 }
+let muted = false;
+const ICON_VOL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`;
+const ICON_MUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+function applyAudio() {
+  if (!player || !player.setVolume) return;
+  if (muted) { player.mute(); }
+  else { player.unMute(); player.setVolume(S.volume); }
+}
+function renderMute() {
+  const html = muted ? `${ICON_MUTE}<span>Unmute</span>` : `${ICON_VOL}<span>Mute</span>`;
+  ["#mute", "#fsMute"].forEach((sel) => {
+    const b = $(sel);
+    b.innerHTML = html;
+    b.classList.toggle("on", muted);
+    b.setAttribute("aria-pressed", String(muted));
+  });
+  document.querySelectorAll(".vol").forEach((v) => v.classList.toggle("muted", muted));
+}
+function toggleMute() {
+  muted = !muted;
+  if (!muted && S.volume === 0) { S.volume = 50; save(); renderVol(); }
+  applyAudio();
+  renderMute();
+  if (vidFsOpen()) wakeFsBar();
+}
 function renderVol() { $("#volNum").textContent = S.volume + "%"; $("#fsVolNum").textContent = S.volume + "%"; }
 function setVol(v) {
   S.volume = Math.max(0, Math.min(100, v)); save(); renderVol();
-  if (player && player.setVolume) { player.setVolume(S.volume); if (S.volume > 0) player.unMute(); }
+  muted = S.volume === 0;
+  applyAudio();
+  renderMute();
   if (vidFsOpen()) wakeFsBar();
 }
 $("#play").onclick = playCurrent;
 $("#fsPlay").onclick = playCurrent;
 $("#pause").onclick = pauseMusic;
 $("#fsPause").onclick = pauseMusic;
+$("#mute").onclick = toggleMute;
+$("#fsMute").onclick = toggleMute;
 $("#volDown").onclick = () => setVol(S.volume - 10);
 $("#volUp").onclick = () => setVol(S.volume + 10);
 $("#fsVolDown").onclick = () => setVol(S.volume - 10);
@@ -573,13 +612,14 @@ $("#fsExit").onclick = exitVidFs;
 ["mousemove", "touchstart", "click"].forEach((ev) => $("#vbox").addEventListener(ev, () => { if (vidFsOpen()) wakeFsBar(); }, { passive: true }));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vidFsOpen()) exitVidFs(); });
 renderVol();
+renderMute();
 
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("yt", {
     playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
     events: {
       onReady: () => {
-        player.setVolume(S.volume);
+        applyAudio();
         if (pendingPlay) { const id = pendingPlay; pendingPlay = ""; player.loadVideoById(id); }
         else if (S.current && !S.blocked.includes(S.current)) { player.cueVideoById(S.current); }
       },
