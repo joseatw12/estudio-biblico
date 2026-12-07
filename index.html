@@ -13,7 +13,7 @@
 <style>
   :root {
     --bg: #f7f3ec; --ink: #1f2a30; --muted: #5d6b73; --card: #ffffff;
-    --accent: #264653; --accent2: #2a9d8f; --gold: #e9c46a; --line: #e4ddd1;
+    --accent: #264653; --accent2: #25e65b; --accent2-ink: #062410; --gold: #e9c46a; --line: #e4ddd1;
     --radius: 18px;
   }
   * { box-sizing: border-box; }
@@ -51,7 +51,7 @@
 
   /* ---------- Alabanza (Option C: clean song list + player, manual full screen) ---------- */
   .empty { color: var(--muted); font-size: 18px; padding: 18px 8px; text-align: center; }
-  .big { font-size: 22px; font-weight: 700; padding: 14px 22px; border-radius: 14px; border: 0; background: var(--accent2); color: #fff; }
+  .big { font-size: 22px; font-weight: 800; padding: 14px 22px; border-radius: 14px; border: 0; background: var(--accent2); color: var(--accent2-ink); }
   .big.alt { background: #e9e4da; color: var(--ink); }
   .banner { display: none; padding: 10px 14px; border-radius: 12px; background: #fff6dc; border: 1.5px solid var(--gold); font-size: 18px; }
   .banner.on { display: block; }
@@ -64,9 +64,9 @@
   .sitem { text-align: left; padding: 13px 15px; border-radius: 12px; border: 0; background: transparent; font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.25; }
   .sitem small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 2px; }
   .sitem:hover:not(:disabled) { background: #f4f0e8; }
-  .sitem.on { background: var(--accent2); color: #fff; }
+  .sitem.on { background: var(--accent2); color: var(--accent2-ink); }
   .sitem.on:hover:not(:disabled) { background: var(--accent2); }
-  .sitem.on small { color: #e0f3f0; }
+  .sitem.on small { color: #0e3b1b; font-weight: 600; }
   .sitem.off { opacity: .45; cursor: not-allowed; }
 
   .mmain { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
@@ -89,7 +89,7 @@
   .mrow { display: flex; gap: 14px; align-items: center; }
   .ctl { font-size: 28px; font-weight: 800; padding: 18px 24px; border-radius: 16px; border: 0; cursor: pointer; white-space: nowrap; }
   .mrow .ctl { flex: 1; }
-  .ctl.play { background: var(--accent2); color: #fff; }
+  .ctl.play { background: var(--accent2); color: var(--accent2-ink); }
   .ctl.stop { background: #c0392b; color: #fff; }
   .ctl.mute { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #e9e4da; color: var(--ink); font-size: 22px; padding: 18px 20px; min-width: 148px; }
   .ctl.mute.on { background: var(--accent); color: #fff; }
@@ -125,7 +125,7 @@
   #back { font-size: 22px; padding: 14px 24px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
   #next { font-size: 26px; font-weight: 800; padding: 16px 44px; border-radius: 16px; border: 0; background: var(--accent); color: #fff; min-width: 260px; }
   #next.pulse { animation: pulse 1.4s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(42,157,143,.0); } 50% { box-shadow: 0 0 0 10px rgba(42,157,143,.35); } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,230,91,.0); } 50% { box-shadow: 0 0 0 10px rgba(37,230,91,.45); } }
 
   /* settings */
   dialog { border: 0; border-radius: 20px; padding: 0; width: min(760px, 94vw); max-height: 92vh; }
